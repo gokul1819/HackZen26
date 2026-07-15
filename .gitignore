@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+uploads/*
+!uploads/.gitkeep
+data/*.xlsx
+.DS_Store
+backend/service-account.json
+**/service-account.json

@@ -1,0 +1,113 @@
+import { motion } from "framer-motion";
+
+const staffCoordinators = [
+  { name: "Mr S Senthil Kumar", role: "Faculty Coordinator · 9688213669", dept: "Department of AIDS, SKCET" },
+  { name: "Mr P Ramprakash", role: "Faculty Coordinator · 9940999341", dept: "Department of AIDS, SKCET" },
+];
+
+const studentCoordinators = [
+  { name: "Gokul G", role: "Student Coordinator", dept: "Department of AIDS, SKCET" },
+  { name: "Harish H", role: "Student Coordinator", dept: "Department of AIDS, SKCET" },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+function Coordinators() {
+  return (
+    <section className="section" id="coordinators">
+      <div className="container">
+        <div className="section-header">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Meet the <span style={{ background: "var(--gradient-2)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Team</span>
+          </motion.h2>
+          <p>The people making HackZen'26 happen</p>
+        </div>
+
+        <div className="team-group">
+          <motion.h3
+            className="team-group-title"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Staff Coordinators
+          </motion.h3>
+          <motion.div
+            className="coordinators-grid"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            {staffCoordinators.map((c, i) => (
+              <motion.div
+                className="coordinator-card"
+                key={i}
+                variants={cardVariants}
+                whileHover={{ y: -8, boxShadow: "0 12px 40px rgba(45,138,94,0.15)" }}
+              >
+                <div className="coordinator-avatar staff">{c.name.charAt(0)}</div>
+                <h3>{c.name}</h3>
+                <div className="role">{c.role}</div>
+                <div className="dept">{c.dept}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        <div className="team-group">
+          <motion.h3
+            className="team-group-title"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Student Coordinators
+          </motion.h3>
+          <motion.div
+            className="coordinators-grid"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            {studentCoordinators.map((c, i) => (
+              <motion.div
+                className="coordinator-card"
+                key={i}
+                variants={cardVariants}
+                whileHover={{ y: -8, boxShadow: "0 12px 40px rgba(45,138,94,0.15)" }}
+              >
+                <div className="coordinator-avatar student">{c.name.charAt(0)}</div>
+                <h3>{c.name}</h3>
+                <div className="role">{c.role}</div>
+                <div className="dept">{c.dept}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Coordinators;
