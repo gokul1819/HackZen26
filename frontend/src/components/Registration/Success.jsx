@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { API_BASE } from "../../services/api";
 
 function Success({ registrationId }) {
   const [file, setFile] = useState(null);
@@ -56,7 +57,7 @@ function Success({ registrationId }) {
         setUploading(false);
         alert("Upload failed. Please try again.");
       };
-      xhr.open("POST", "/api/upload");
+      xhr.open("POST", `${API_BASE}/upload`);
       xhr.send(formData);
     } catch {
       setUploading(false);

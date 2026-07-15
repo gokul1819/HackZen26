@@ -37,11 +37,19 @@ let serviceAccountEmail = null;
 const getKeyPath = () => path.join(__dirname, "..", "service-account.json");
 
 const loadKey = () => {
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    try {
+      return JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+    } catch (err) {
+      throw new Error("Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON env variable: " + err.message);
+    }
+  }
+
   const keyPath = getKeyPath();
   if (!fs.existsSync(keyPath)) {
     throw new Error(
       `service-account.json not found at ${keyPath}\n` +
-      "Download it from Google Cloud Console > APIs & Services > Credentials > Service Account > Keys"
+      "Download it from Google Cloud Console > APIs & Services > Credentials > Service Account > Keys or set GOOGLE_SERVICE_ACCOUNT_JSON environment variable."
     );
   }
   return JSON.parse(fs.readFileSync(keyPath, "utf8"));
