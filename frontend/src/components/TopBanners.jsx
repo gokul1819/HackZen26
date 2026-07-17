@@ -1,8 +1,8 @@
 function TopBanners() {
   const sponsors = [
-    { id: 1, src: "/assets/images.jpeg", alt: "Sponsor 1" },
-    { id: 2, src: "/assets/l1.jpeg", alt: "Sponsor 2" },
-    { id: 3, src: "/assets/l2.jpeg", alt: "Sponsor 3" },
+    { id: 1, src: "/assets/skcet.png", alt: "SKCET" },
+    { id: 2, src: "/assets/dsc.png", alt: "Data Science Club" },
+    { id: 3, src: "/assets/zx.png", alt: "ZX" },
   ];
 
   return (
@@ -11,7 +11,11 @@ function TopBanners() {
       <div className="sponsors-grid">
         {sponsors.map((s) => (
           <div key={s.id} className="sponsor-card">
-            <img src={s.src} alt={s.alt} className="sponsor-logo" />
+            <img 
+              src={s.src} 
+              alt={s.alt} 
+              className={`sponsor-logo ${s.alt === "Data Science Club" ? "sponsor-logo-circle" : ""}`} 
+            />
           </div>
         ))}
       </div>

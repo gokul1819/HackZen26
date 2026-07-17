@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { FiPhone, FiMail } from "react-icons/fi";
 
 const staffCoordinators = [
   { name: "Mr S Senthil Kumar", role: "Faculty Coordinator · 9688213669", dept: "Department of AIDS, SKCET" },
@@ -6,8 +7,20 @@ const staffCoordinators = [
 ];
 
 const studentCoordinators = [
-  { name: "Gokul G", role: "Student Coordinator", dept: "Department of AIDS, SKCET" },
-  { name: "Harish H", role: "Student Coordinator", dept: "Department of AIDS, SKCET" },
+  { 
+    name: "Gokul G", 
+    role: "Student Coordinator", 
+    phone: "9363922470", 
+    email: "727724euai045@skcet.ac.in", 
+    dept: "Department of AIDS, SKCET" 
+  },
+  { 
+    name: "Harish H", 
+    role: "Student Coordinator", 
+    phone: "9342683300", 
+    email: "727724euai055@skcet.ac.in", 
+    dept: "Department of AIDS, SKCET" 
+  },
 ];
 
 const containerVariants = {
@@ -101,6 +114,22 @@ function Coordinators() {
                 <h3>{c.name}</h3>
                 <div className="role">{c.role}</div>
                 <div className="dept">{c.dept}</div>
+                <div className="coordinator-contacts">
+                  {c.phone && (
+                    <div className="coordinator-contact">
+                      <a href={`tel:${c.phone}`} className="contact-link phone">
+                        <FiPhone size={14} /> {c.phone}
+                      </a>
+                    </div>
+                  )}
+                  {c.email && (
+                    <div className="coordinator-contact">
+                      <a href={`mailto:${c.email}`} className="contact-link email">
+                        <FiMail size={14} /> {c.email}
+                      </a>
+                    </div>
+                  )}
+                </div>
               </motion.div>
             ))}
           </motion.div>

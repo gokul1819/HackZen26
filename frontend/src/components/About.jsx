@@ -33,12 +33,12 @@ function About() {
         >
           <h3>What is HackZen'26?</h3>
           <p>
-            HackZen'26 is a National Level Hackathon organized by the Department
+            HackZen'26 is a Intra-College Level Hackathon organized by the Department
             of Artificial Intelligence and Data Science (AIDS) at Sri Krishna
             College of Engineering and Technology (SKCET).
           </p>
           <p>
-            It's a platform for students from across the nation to showcase their
+            It's a platform for students from across the college to showcase their
             innovation, creativity, and technical skills by building solutions
             for real-world problems.
           </p>
