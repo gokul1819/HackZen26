@@ -83,23 +83,10 @@ function Timeline() {
               </motion.div>
             );
 
-            const spacerEl = <div className="tl__spacer" />;
-
             return (
               <div className={`tl__row tl__row--${side}`} key={i}>
-                {side === "left" ? (
-                  <>
-                    {cardEl}
-                    {nodeEl}
-                    {spacerEl}
-                  </>
-                ) : (
-                  <>
-                    {spacerEl}
-                    {nodeEl}
-                    {cardEl}
-                  </>
-                )}
+                {nodeEl}
+                {cardEl}
               </div>
             );
           })}

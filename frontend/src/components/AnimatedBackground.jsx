@@ -94,23 +94,27 @@ function AnimatedBackground() {
       letterNodes.length = 0;
       scatteredNodes.length = 0;
 
-      const pts = getLetterDefs();
-      pts.forEach((t) => {
-        letterNodes.push({
-          x: t.x, y: t.y,
-          tx: t.x, ty: t.y,
-          vx: 0, vy: 0,
-          r: (2.2 + Math.random() * 0.8) * nodeScale,
-          baseR: 0,
-          pulse: Math.random() * Math.PI * 2,
-          pulseSpeed: 0.02 + Math.random() * 0.01,
-          mouseForce: 0,
-          li: t.li,
+      if (w >= 768) {
+        const pts = getLetterDefs();
+        pts.forEach((t) => {
+          letterNodes.push({
+            x: t.x, y: t.y,
+            tx: t.x, ty: t.y,
+            vx: 0, vy: 0,
+            r: (2.2 + Math.random() * 0.8) * nodeScale,
+            baseR: 0,
+            pulse: Math.random() * Math.PI * 2,
+            pulseSpeed: 0.02 + Math.random() * 0.01,
+            mouseForce: 0,
+            li: t.li,
+          });
         });
-      });
-      letterNodes.forEach((n) => { n.baseR = n.r; });
+        letterNodes.forEach((n) => { n.baseR = n.r; });
+      }
 
-      for (let i = 0; i < 75; i++) {
+      const scatteredCount = w < 768 ? 40 : 75;
+
+      for (let i = 0; i < scatteredCount; i++) {
         const x = Math.random() * w;
         const y = Math.random() * h;
         scatteredNodes.push({
@@ -327,12 +331,12 @@ function AnimatedBackground() {
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, cr + 10 * nodeScale, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${glow * 0.1})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${glow * 0.04})`;
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, cr, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${glow})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${glow * 0.35})`;
         ctx.fill();
 
         ctx.beginPath();

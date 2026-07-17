@@ -12,14 +12,19 @@ const studentCoordinators = [
     role: "Student Coordinator", 
     phone: "9363922470", 
     email: "727724euai045@skcet.ac.in", 
-    dept: "Department of AIDS, SKCET" 
+    dept: "Department of AIDS, SKCET",
+    image: "/assets/gokul.jpg",
+    imagePosition: "center 55%",
+    imageScale: 1.4
   },
   { 
     name: "Harish H", 
     role: "Student Coordinator", 
     phone: "9342683300", 
     email: "727724euai055@skcet.ac.in", 
-    dept: "Department of AIDS, SKCET" 
+    dept: "Department of AIDS, SKCET",
+    image: "/assets/harish.jpg",
+    imagePosition: "center 8%"
   },
 ];
 
@@ -78,7 +83,23 @@ function Coordinators() {
                 variants={cardVariants}
                 whileHover={{ y: -8, boxShadow: "0 12px 40px rgba(45,138,94,0.15)" }}
               >
-                <div className="coordinator-avatar staff">{c.name.charAt(0)}</div>
+                <div className="coordinator-avatar staff" style={{ overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {c.image ? (
+                    <img 
+                      src={c.image} 
+                      alt={c.name} 
+                      style={{ 
+                        width: "100%", 
+                        height: "100%", 
+                        objectFit: "cover", 
+                        objectPosition: c.imagePosition || "center",
+                        transform: c.imageScale ? `scale(${c.imageScale})` : "none"
+                      }} 
+                    />
+                  ) : (
+                    c.name.charAt(0)
+                  )}
+                </div>
                 <h3>{c.name}</h3>
                 <div className="role">{c.role}</div>
                 <div className="dept">{c.dept}</div>
@@ -110,7 +131,23 @@ function Coordinators() {
                 variants={cardVariants}
                 whileHover={{ y: -8, boxShadow: "0 12px 40px rgba(45,138,94,0.15)" }}
               >
-                <div className="coordinator-avatar student">{c.name.charAt(0)}</div>
+                <div className="coordinator-avatar student" style={{ overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {c.image ? (
+                    <img 
+                      src={c.image} 
+                      alt={c.name} 
+                      style={{ 
+                        width: "100%", 
+                        height: "100%", 
+                        objectFit: "cover", 
+                        objectPosition: c.imagePosition || "center",
+                        transform: c.imageScale ? `scale(${c.imageScale})` : "none"
+                      }} 
+                    />
+                  ) : (
+                    c.name.charAt(0)
+                  )}
+                </div>
                 <h3>{c.name}</h3>
                 <div className="role">{c.role}</div>
                 <div className="dept">{c.dept}</div>

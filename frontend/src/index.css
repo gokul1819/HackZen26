@@ -63,6 +63,11 @@ body {
   position: relative;
 }
 
+img {
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
 #root {
   position: relative;
   z-index: 1;
@@ -2509,6 +2514,10 @@ a {
   padding-bottom: 20px;
 }
 
+.tl__row > * {
+  grid-row: 1;
+}
+
 .tl__card {
   background: rgba(243, 244, 246, 0.85);
   backdrop-filter: blur(14px);
@@ -2524,11 +2533,18 @@ a {
 }
 
 .tl__row--left .tl__card {
+  grid-column: 1;
   justify-self: end;
   margin-right: 10px;
 }
 
+.tl__row--left .tl__node,
+.tl__row--right .tl__node {
+  grid-column: 2;
+}
+
 .tl__row--right .tl__card {
+  grid-column: 3;
   justify-self: start;
   margin-left: 10px;
 }
@@ -3069,6 +3085,7 @@ a {
 
   .tl__row--left .tl__card,
   .tl__row--right .tl__card {
+    grid-column: 2;
     justify-self: start;
     margin: 0 0 0 10px;
   }
@@ -3083,6 +3100,8 @@ a {
     display: none;
   }
 
+  .tl__row--left .tl__node,
+  .tl__row--right .tl__node,
   .tl__node {
     grid-column: 1;
     width: 48px;
