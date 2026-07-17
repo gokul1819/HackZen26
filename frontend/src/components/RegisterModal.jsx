@@ -146,7 +146,7 @@ function RegisterModal({ isOpen, onClose }) {
             </button>
 
             {registered ? (
-              <FileUpload teamId={teamId} email={formData.leaderEmail} />
+              <FileUpload teamId={teamId} email={formData.leaderEmail} onComplete={handleClose} />
             ) : (
               <>
                 <div className="register-header">
@@ -184,9 +184,13 @@ function RegisterModal({ isOpen, onClose }) {
                   )}
 
                   <div className="form-actions">
-                    {step > 1 && (
+                    {step > 1 ? (
                       <button className="btn btn-secondary" onClick={back}>
                         Back
+                      </button>
+                    ) : (
+                      <button className="btn btn-secondary" onClick={handleClose}>
+                        Go Back
                       </button>
                     )}
                     <div style={{ flex: 1 }} />

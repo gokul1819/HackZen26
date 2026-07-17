@@ -17,12 +17,13 @@ function AnimatedBackground() {
     const scatteredNodes = [];
     const sparkles = [];
     const shootingStars = [];
-    const CONNECT_DIST = 120;
+    let CONNECT_DIST = 120;
+    let nodeScale = 1;
     const MOUSE_DIST = 220;
 
     function getLetterDefs() {
       const lw = w * 0.14;
-      const lh = h * 0.4;
+      const lh = Math.min(h * 0.4, lw * 1.63);
       const gap = w * 0.03;
       const total = lw * 5 + gap * 4;
       const ox = (w - total) / 2;
@@ -74,6 +75,9 @@ function AnimatedBackground() {
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
+      nodeScale = w < 480 ? 0.65 : 1;
+      const lw = w * 0.14;
+      CONNECT_DIST = Math.max(25, Math.min(120, lw * 1.5));
     }
 
     function onMouseMove(e) {
@@ -96,7 +100,7 @@ function AnimatedBackground() {
           x: t.x, y: t.y,
           tx: t.x, ty: t.y,
           vx: 0, vy: 0,
-          r: 2.2 + Math.random() * 0.8,
+          r: (2.2 + Math.random() * 0.8) * nodeScale,
           baseR: 0,
           pulse: Math.random() * Math.PI * 2,
           pulseSpeed: 0.02 + Math.random() * 0.01,
@@ -316,13 +320,13 @@ function AnimatedBackground() {
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(n2.x, n2.y);
             ctx.strokeStyle = `rgba(37, 99, 235, ${a})`;
-            ctx.lineWidth = 1.8;
+            ctx.lineWidth = 1.8 * nodeScale;
             ctx.stroke();
           }
         }
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, cr + 10, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, cr + 10 * nodeScale, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(37, 99, 235, ${glow * 0.1})`;
         ctx.fill();
 
@@ -332,9 +336,9 @@ function AnimatedBackground() {
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, cr + 5, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, cr + 5 * nodeScale, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(99, 102, 241, ${glow * 0.3})`;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1 * nodeScale;
         ctx.stroke();
       });
     }

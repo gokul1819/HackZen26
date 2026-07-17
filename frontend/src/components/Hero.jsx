@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import RegisterModal from "./RegisterModal";
+import { Link } from "react-router-dom";
 
 function Hero() {
-  const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <section className="hero">
@@ -36,12 +34,9 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <button
-            className="btn btn-primary btn-large"
-            onClick={() => setModalOpen(true)}
-          >
+          <Link to="/register" className="btn btn-primary btn-large">
             Register Now
-          </button>
+          </Link>
           <a href="#problems" className="btn btn-secondary btn-large">
             Explore Themes
           </a>
@@ -71,8 +66,6 @@ function Hero() {
           </svg>
         </div>
       </motion.div>
-
-      <RegisterModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </section>
   );
 }

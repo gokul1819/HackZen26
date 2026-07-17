@@ -14,7 +14,7 @@ function TopBanners() {
             <img 
               src={s.src} 
               alt={s.alt} 
-              className={`sponsor-logo ${s.alt === "Data Science Club" ? "sponsor-logo-circle" : ""}`} 
+              className={`sponsor-logo ${s.alt === "Data Science Club" ? "sponsor-logo-circle" : ""} ${s.alt === "SKCET" ? "sponsor-logo-skcet" : ""}`} 
             />
           </div>
         ))}

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 const lines = [
-  { type: "login", text: "Last login: HackZen on Tue Jul 14 09:00:00 2026" },
+  { type: "login", text: "Last login: HackZen on Thu Aug 13 10:00:00 2026" },
   { type: "command", text: "$ cat rules.txt" },
   { type: "rules", text: "" },
   { type: "rule", text: "1. Each team must have exactly 5 members, including at least one boy and one girl." },

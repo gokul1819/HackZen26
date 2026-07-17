@@ -1,12 +1,14 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiUploadCloud, FiCheck, FiFile, FiX, FiLoader } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 import { uploadFile } from "../../services/api";
 
 const ALLOWED = [".pdf", ".pptx", ".ppt"];
 const MAX_SIZE = 10 * 1024 * 1024;
 
-function FileUpload({ teamId, email }) {
+function FileUpload({ teamId, email, onComplete }) {
+  const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [dragActive, setDragActive] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -208,6 +210,13 @@ function FileUpload({ teamId, email }) {
                 ? "Your presentation has been uploaded successfully."
                 : "You can upload your presentation later."}
             </p>
+            <button 
+              className="btn btn-primary" 
+              onClick={onComplete || (() => navigate("/"))}
+              style={{ marginTop: "24px", minWidth: "160px" }}
+            >
+              Go Back to Home
+            </button>
           </motion.div>
         )}
       </motion.div>

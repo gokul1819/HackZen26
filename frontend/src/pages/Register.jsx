@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import Step1 from "../components/Registration/Step1";
 import Step2 from "../components/Registration/Step2";
@@ -9,6 +10,7 @@ import { createRegistration, checkExisting } from "../services/api";
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 function Register() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({ members: [] });
   const [errors, setErrors] = useState({});
@@ -118,7 +120,7 @@ function Register() {
   if (registered) {
     return (
       <div className="register-page">
-        <FileUpload teamId={teamId} email={formData.leaderEmail} />
+        <FileUpload teamId={teamId} email={formData.leaderEmail} onComplete={() => navigate("/")} />
       </div>
     );
   }
@@ -161,9 +163,13 @@ function Register() {
           )}
 
           <div className="form-actions">
-            {step > 1 && (
+            {step > 1 ? (
               <button className="btn btn-secondary" onClick={back}>
                 Back
+              </button>
+            ) : (
+              <button className="btn btn-secondary" onClick={() => navigate("/")}>
+                Go Back
               </button>
             )}
             <div style={{ flex: 1 }} />
