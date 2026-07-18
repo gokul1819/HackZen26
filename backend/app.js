@@ -24,6 +24,11 @@ app.use("/api/upload", uploadRoutes);
 const { checkExisting } = require("./controllers/registrationController");
 app.post("/api/check", checkExisting);
 
+// Root endpoint
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "HackZen'26 Backend API is running" });
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "HackZen'26 API is running" });
