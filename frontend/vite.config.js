@@ -7,7 +7,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "https://hackzen26.onrender.com",
+        target: "https://hackzen26v1.onrender.com",
         changeOrigin: true,
       },
     },
