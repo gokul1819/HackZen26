@@ -2680,8 +2680,7 @@ a {
 .mobile-drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 1001;
 }
 
@@ -2691,12 +2690,11 @@ a {
   right: 0;
   bottom: 0;
   width: min(320px, 85vw);
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(24px);
+  background: #FFFFFF;
   z-index: 1002;
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.08);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.15);
 }
 
 .drawer-header {
@@ -2740,8 +2738,7 @@ a {
 }
 
 .drawer-nav {
-  flex: 1;
-  padding: 12px 0;
+  padding: 8px 0;
   display: flex;
   flex-direction: column;
 }

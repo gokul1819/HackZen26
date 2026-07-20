@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -61,80 +62,83 @@ function MobileNav() {
         </div>
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              className="mobile-drawer-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-            />
-            <motion.div
-              className="mobile-drawer"
-              variants={drawerVariants}
-              initial="closed"
-              animate="open"
-              exit="closed"
-            >
-              <div className="drawer-header">
-                <Link to="/" className="drawer-brand">
-                  Hack<span>Zen</span>'26
-                </Link>
-                <button className="drawer-close" onClick={() => setIsOpen(false)} aria-label="Close menu">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-              </div>
+      {createPortal(
+        <AnimatePresence>
+          {isOpen && (
+            <>
+              <motion.div
+                className="mobile-drawer-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsOpen(false)}
+              />
+              <motion.div
+                className="mobile-drawer"
+                variants={drawerVariants}
+                initial="closed"
+                animate="open"
+                exit="closed"
+              >
+                <div className="drawer-header">
+                  <Link to="/" className="drawer-brand">
+                    Hack<span>Zen</span>'26
+                  </Link>
+                  <button className="drawer-close" onClick={() => setIsOpen(false)} aria-label="Close menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18" />
+                      <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                  </button>
+                </div>
 
-              <nav className="drawer-nav">
-                {navLinks.map((link, i) => (
-                  <motion.a
-                    key={link.label}
-                    href={link.href}
-                    className="drawer-link"
-                    custom={i}
+                <nav className="drawer-nav">
+                  {navLinks.map((link, i) => (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      className="drawer-link"
+                      custom={i}
+                      variants={linkVariants}
+                      initial="closed"
+                      animate="open"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNav(link.href);
+                      }}
+                    >
+                      {link.label}
+                    </motion.a>
+                  ))}
+                </nav>
+
+                <div className="drawer-footer">
+                  <motion.div
+                    custom={navLinks.length}
                     variants={linkVariants}
                     initial="closed"
                     animate="open"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNav(link.href);
-                    }}
                   >
-                    {link.label}
-                  </motion.a>
-                ))}
-              </nav>
-
-              <div className="drawer-footer">
-                <motion.div
-                  custom={navLinks.length}
-                  variants={linkVariants}
-                  initial="closed"
-                  animate="open"
-                >
-                  <Link to="/register" className="btn btn-primary drawer-cta" onClick={() => setIsOpen(false)}>
-                    Register Now
-                  </Link>
-                </motion.div>
-                <motion.p
-                  className="drawer-email"
-                  custom={navLinks.length + 1}
-                  variants={linkVariants}
-                  initial="closed"
-                  animate="open"
-                >
-                  <a href="mailto:hackzen26@gmail.com">hackzen26@gmail.com</a>
-                </motion.p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                    <Link to="/register" className="btn btn-primary drawer-cta" onClick={() => setIsOpen(false)}>
+                      Register Now
+                    </Link>
+                  </motion.div>
+                  <motion.p
+                    className="drawer-email"
+                    custom={navLinks.length + 1}
+                    variants={linkVariants}
+                    initial="closed"
+                    animate="open"
+                  >
+                    <a href="mailto:hackzen26@gmail.com">hackzen26@gmail.com</a>
+                  </motion.p>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 }
