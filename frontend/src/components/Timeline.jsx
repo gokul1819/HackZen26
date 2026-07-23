@@ -4,7 +4,7 @@ import ShinyText from "./ShinyText";
 
 const events = [
   {
-    date:  "COMING SOON",
+    date:  "Jul-23",
     phase: "01",
     code:  "SIGNAL",
     title: "Registration Opens",
@@ -14,7 +14,7 @@ const events = [
     glow:  "rgba(141,246,255,0.25)",
   },
   {
-    date:  "TBA",
+    date:  "Jul-31",
     phase: "02",
     code:  "LOCK",
     title: "Registration Closes",
@@ -24,7 +24,7 @@ const events = [
     glow:  "rgba(184,165,255,0.25)",
   },
   {
-    date:  "TBA",
+    date:  "Aug 02-05",
     phase: "03",
     code:  "SCAN",
     title: "Evaluation Period",
@@ -34,7 +34,7 @@ const events = [
     glow:  "rgba(202,140,255,0.25)",
   },
   {
-    date:  "TBA",
+    date:  "Aug 06",
     phase: "04",
     code:  "SELECT",
     title: "Shortlist Announced",
@@ -44,17 +44,17 @@ const events = [
     glow:  "rgba(141,246,255,0.25)",
   },
   {
-    date:  "TBA",
+    date:  "Aug 07-12",
     phase: "05",
     code:  "BUILD",
     title: "Prototype Sprint",
-    note:  "24 hours. Make the invisible real. Test, iterate, ship.",
+    note:  "Make the invisible real. Test, iterate, ship.",
     icon:  "⟁",
     color: "#B8A5FF",
     glow:  "rgba(184,165,255,0.25)",
   },
   {
-    date:  "TBA",
+    date:  "Aug 13",
     phase: "06",
     code:  "LAUNCH",
     title: "Finale & Awards",
