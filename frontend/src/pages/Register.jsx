@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { ArrowLeft, ArrowRight, Check, ClipboardCheck, UsersRound } from "lucide-react";
 import Step1 from "../components/Registration/Step1";
 import Step2 from "../components/Registration/Step2";
 import Step3 from "../components/Registration/Step3";
@@ -129,8 +130,9 @@ function Register() {
     <div className="register-page">
       <div className="container">
         <div className="register-header">
+          <p className="register-eyebrow"><ClipboardCheck size={15} /> Team registration</p>
           <h1>Register for HackZen'26</h1>
-          <p>Fill out the form below to register your team</p>
+          <p>Set up your team in three quick steps. You can add up to four additional members.</p>
         </div>
 
         <div className="steps-indicator">
@@ -141,9 +143,9 @@ function Register() {
                   step > i + 1 ? "completed" : step === i + 1 ? "active" : ""
                 }`}
               >
-                {step > i + 1 ? "✓" : i + 1}
+                {step > i + 1 ? <Check size={14} strokeWidth={3} /> : i + 1}
               </div>
-              <span className="step-label">{label}</span>
+              <span className={`step-label ${step === i + 1 ? "active" : ""}`}>{label}</span>
               {i < 2 && (
                 <div className={`step-line ${step > i + 1 ? "completed" : ""}`} />
               )}
@@ -151,7 +153,11 @@ function Register() {
           ))}
         </div>
 
-        <div className="form-card">
+        <div className="form-card registration-panel">
+          <div className="registration-panel-topline">
+            <span>Step {step} of 3</span>
+            <span><UsersRound size={15} /> Team size: {(formData.members?.length || 0) + 1}/5</span>
+          </div>
           {step === 1 && <Step1 formData={formData} setFormData={setFormData} errors={errors} />}
           {step === 2 && <Step2 formData={formData} setFormData={setFormData} errors={errors} />}
           {step === 3 && <Step3 formData={formData} setFormData={setFormData} />}
@@ -164,18 +170,18 @@ function Register() {
 
           <div className="form-actions">
             {step > 1 ? (
-              <button className="btn btn-secondary" onClick={back}>
-                Back
+              <button className="btn btn-secondary registration-back-btn" onClick={back}>
+                <ArrowLeft size={16} /> Back
               </button>
             ) : (
-              <button className="btn btn-secondary" onClick={() => navigate("/")}>
-                Go Back
+              <button className="btn btn-secondary registration-back-btn" onClick={() => navigate("/")}>
+                <ArrowLeft size={16} /> Exit registration
               </button>
             )}
             <div style={{ flex: 1 }} />
             {step < 3 ? (
-              <button className="btn btn-primary" onClick={next}>
-                Next
+              <button className="btn btn-primary registration-next-btn" onClick={next}>
+                Continue <ArrowRight size={16} />
               </button>
             ) : (
               <button

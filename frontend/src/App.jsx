@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import LaunchScreen from "./components/LaunchScreen";
 import { Toaster } from "react-hot-toast";
 import Home from "./pages/Home";
 import Register from "./pages/Register";
@@ -18,30 +20,39 @@ function ScrollToTop() {
 }
 
 function App() {
+  const [entered, setEntered] = useState(false);
+
   return (
     <Router>
       <ScrollToTop />
       <div className="app">
-        {/* Animated background */}
-        <AnimatedBackground />
+        <AnimatePresence>
+          {!entered && <LaunchScreen onEnter={() => setEntered(true)} />}
+        </AnimatePresence>
 
-        {/* Page gradient */}
-        <div className="bg-page-gradient" />
+        {entered && <AnimatedBackground />}
 
-        {/* Static background layers */}
-        <div className="bg-grid" />
-        <div className="bg-orb bg-orb-1" />
-        <div className="bg-orb bg-orb-2" />
-        <div className="bg-orb bg-orb-3" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: entered ? 1 : 0 }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          style={{ pointerEvents: entered ? "auto" : "none" }}
+        >
+          <div className="bg-page-gradient" />
+          <div className="bg-grid" />
+          <div className="bg-orb bg-orb-1" />
+          <div className="bg-orb bg-orb-2" />
+          <div className="bg-orb bg-orb-3" />
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/problem/:id" element={<ProblemDetail />} />
+            <Route path="/theme/:id" element={<ThemeDetail />} />
+          </Routes>
+          <Footer />
+        </motion.div>
 
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/problem/:id" element={<ProblemDetail />} />
-          <Route path="/theme/:id" element={<ThemeDetail />} />
-        </Routes>
-        <Footer />
         <Toaster
           position="top-right"
           toastOptions={{

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import ShinyText from "./ShinyText";
 
 const lines = [
   { type: "login", text: "Last login: HackZen on Thu Aug 13 10:00:00 2026" },
@@ -9,12 +10,12 @@ const lines = [
   { type: "rule", text: "2. A participant can register and compete in only one team." },
   { type: "rule", text: "3. All participants must carry a valid College ID and report on time." },
   { type: "rule", text: "4. Projects must be original and aligned with the selected hackathon theme." },
-  { type: "rule", text: "5. Copied projects, public repositories, or plagiarized code will lead to immediate disqualification." },
+  { type: "rule", text: "5. Copied projects, public repositories or plagiarized code will lead to immediate disqualification." },
   { type: "rule", text: "6. Open-source libraries and AI tools are allowed only as development support, not as complete solutions." },
   { type: "rule", text: "7. Projects must be submitted before the official submission deadline." },
   { type: "rule", text: "8. Each team must present a working prototype and explain its implementation and impact." },
   { type: "rule", text: "9. All team members must attend the final presentation and judging session." },
-  { type: "rule", text: "10. Maintain professionalism and respect throughout the event; judges' decisions are final." },
+  { type: "rule", text: "10. Maintain professionalism and respect throughout the event judges decisions are final." },
   { type: "blank", text: "" },
   { type: "prompt", text: "$" },
 ];
@@ -110,16 +111,7 @@ function RulesTerminal() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Rules &{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Guidelines
-            </span>
+            <ShinyText text="Rules & Guidelines" speed={3} />
           </motion.h2>
           <p>Please read carefully before registering</p>
         </div>

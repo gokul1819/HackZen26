@@ -1,38 +1,40 @@
 import { motion } from "framer-motion";
+import ShinyText from "./ShinyText";
+import { FileText, Clock, Search, Rocket, Mic, Trophy } from "lucide-react";
 
 const steps = [
   {
-    icon: "📝",
+    icon: FileText,
     title: "Registration",
     description: "Form a team of 2-5 members and register online.",
     date: "Now Open",
   },
   {
-    icon: "⏰",
+    icon: Clock,
     title: "Deadline",
     description: "Last date to submit your team registration.",
     date: "29 July",
   },
   {
-    icon: "🔍",
+    icon: Search,
     title: "Online Evaluation",
     description: "Expert panel shortlists the top 35 teams.",
     date: "Top 35 Teams",
   },
   {
-    icon: "🚀",
+    icon: Rocket,
     title: "Final Product Submission",
     description: "Submit your working prototype and documentation.",
     date: "13 August",
   },
   {
-    icon: "🎤",
+    icon: Mic,
     title: "Final Presentation",
     description: "Present your prototype to the judges.",
     date: "Presentation Day",
   },
   {
-    icon: "🏆",
+    icon: Trophy,
     title: "Winner Announcement",
     description: "Winners revealed and prizes awarded!",
     date: "Finale",
@@ -67,16 +69,7 @@ function Workflow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Event{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Timeline
-            </span>
+            <ShinyText text="Event Timeline" speed={3} />
           </motion.h2>
           <p>From registration to victory — here's the journey</p>
         </div>
@@ -95,7 +88,7 @@ function Workflow() {
               transition={{ delay: i * 0.15 }}
             >
               <motion.div className="v-timeline-icon" variants={iconPop} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                {step.icon}
+                <step.icon size={22} strokeWidth={2} />
               </motion.div>
 
               <div className="v-timeline-content">

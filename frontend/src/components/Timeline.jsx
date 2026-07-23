@@ -1,95 +1,163 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import ShinyText from "./ShinyText";
 
 const events = [
-  { date: "July 17", title: "Registration Opens" },
-  { date: "July 30", title: "Registration Closes" },
-  { date: "Aug 1–5", title: "Evaluation Period" },
-  { date: "Aug 6", title: "Top 30 Teams Announced", current: true },
-  { date: "Aug 1–12", title: "Prototype Building" },
-  { date: "Aug 13", title: "Final Presentation & Awards" },
+  {
+    date:  "COMING SOON",
+    phase: "01",
+    code:  "SIGNAL",
+    title: "Registration Opens",
+    note:  "Assemble your crew. The portal activates — first teams in gain tactical advantage.",
+    icon:  "⬡",
+    color: "#8DF6FF",
+    glow:  "rgba(141,246,255,0.25)",
+  },
+  {
+    date:  "TBA",
+    phase: "02",
+    code:  "LOCK",
+    title: "Registration Closes",
+    note:  "All squads sealed. Final team details locked into the system.",
+    icon:  "◈",
+    color: "#B8A5FF",
+    glow:  "rgba(184,165,255,0.25)",
+  },
+  {
+    date:  "TBA",
+    phase: "03",
+    code:  "SCAN",
+    title: "Evaluation Period",
+    note:  "Ideas reviewed for clarity, courage, and real-world possibility.",
+    icon:  "◎",
+    color: "#CA8CFF",
+    glow:  "rgba(202,140,255,0.25)",
+  },
+  {
+    date:  "TBA",
+    phase: "04",
+    code:  "SELECT",
+    title: "Shortlist Announced",
+    note:  "Selected teams receive next-level coordinates and entry clearance.",
+    icon:  "✦",
+    color: "#8DF6FF",
+    glow:  "rgba(141,246,255,0.25)",
+  },
+  {
+    date:  "TBA",
+    phase: "05",
+    code:  "BUILD",
+    title: "Prototype Sprint",
+    note:  "24 hours. Make the invisible real. Test, iterate, ship.",
+    icon:  "⟁",
+    color: "#B8A5FF",
+    glow:  "rgba(184,165,255,0.25)",
+  },
+  {
+    date:  "TBA",
+    phase: "06",
+    code:  "LAUNCH",
+    title: "Finale & Awards",
+    note:  "Present your work. Celebrate the teams that moved furthest.",
+    icon:  "◆",
+    color: "#CA8CFF",
+    glow:  "rgba(202,140,255,0.25)",
+  },
 ];
 
-function Timeline() {
+function MilestoneCard({ event, index }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <section className="section" id="timeline">
-      <div className="container">
-        <div className="section-header">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            Event{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Timeline
-            </span>
-          </motion.h2>
-          <p>Important dates — mark your calendar</p>
+    <motion.div
+      ref={ref}
+      className="tl-card"
+      style={{ "--card-glow": event.glow, "--card-color": event.color }}
+      initial={{ opacity: 0, y: 48, scale: 0.93 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {/* Top bar */}
+      <div className="tl-card-topbar">
+        <span className="tl-phase-badge">PHASE {event.phase}</span>
+        <span className="tl-code-tag">{event.code}</span>
+      </div>
+
+      {/* Icon orb */}
+      <div className="tl-orb">
+        <span className="tl-orb-pulse" />
+        <span className="tl-orb-icon">{event.icon}</span>
+      </div>
+
+      {/* Content */}
+      <div className="tl-card-body">
+        <time className="tl-date">{event.date}</time>
+        <h3 className="tl-title">{event.title}</h3>
+        <p className="tl-note">{event.note}</p>
+      </div>
+
+      {/* Bottom index stripe */}
+      <div className="tl-card-footer">
+        <span className="tl-index">{String(index + 1).padStart(2, "0")} / 06</span>
+        <span className="tl-dot-row">
+          {events.map((_, i) => (
+            <span key={i} className={`tl-mini-dot ${i === index ? "tl-mini-dot-active" : ""}`} />
+          ))}
+        </span>
+      </div>
+
+      {/* Hover shimmer */}
+      <span className="tl-shimmer" aria-hidden />
+    </motion.div>
+  );
+}
+
+function Timeline() {
+  const headingRef = useRef(null);
+  const headingInView = useInView(headingRef, { once: true });
+
+  return (
+    <section className="tl-section" id="timeline">
+      {/* Section header */}
+      <div className="tl-header" ref={headingRef}>
+        <motion.p
+          className="tl-eyebrow"
+          initial={{ opacity: 0, y: 12 }}
+          animate={headingInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
+          HACKZEN'26 / EVENT JOURNEY
+        </motion.p>
+        <motion.h2
+          className="tl-heading"
+          initial={{ opacity: 0, y: 20 }}
+          animate={headingInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <ShinyText text="Six milestones. One journey to build." speed={3} />
+        </motion.h2>
+        <motion.p
+          className="tl-subhead"
+          initial={{ opacity: 0, y: 14 }}
+          animate={headingInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          Every phase in the order it unfolds. Stay sharp.
+        </motion.p>
+      </div>
+
+      {/* Runway */}
+      <div className="tl-runway-wrap">
+        {/* Connector rail */}
+        <div className="tl-rail" aria-hidden>
+          <span className="tl-rail-glow" />
         </div>
 
-        <div className="tl">
-          <motion.div
-            className="tl__line"
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {events.map((e, i) => {
-            const side = i % 2 === 0 ? "left" : "right";
-            
-            const cardEl = (
-              <motion.div
-                className="tl__card"
-                initial={{ opacity: 0, x: side === "left" ? -50 : 50, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{
-                  delay: i * 0.08,
-                  duration: 0.6,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{
-                  y: -4,
-                  boxShadow: "0 12px 40px rgba(37, 99, 235, 0.12)",
-                }}
-              >
-                <span className="tl__date">{e.date}</span>
-                <h4 className="tl__title">{e.title}</h4>
-              </motion.div>
-            );
-
-            const nodeEl = (
-              <motion.div
-                className="tl__node"
-                initial={{ scale: 0, rotate: -90 }}
-                whileInView={{ scale: 1, rotate: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: i * 0.08 + 0.1,
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 16,
-                }}
-              >
-                <span className="tl__num">{String(i + 1).padStart(2, "0")}</span>
-              </motion.div>
-            );
-
-            return (
-              <div className={`tl__row tl__row--${side}`} key={i}>
-                {nodeEl}
-                {cardEl}
-              </div>
-            );
-          })}
+        <div className="tl-runway">
+          {events.map((event, i) => (
+            <MilestoneCard key={event.phase} event={event} index={i} />
+          ))}
         </div>
       </div>
     </section>

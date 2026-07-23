@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
+import ShinyText from "./ShinyText";
 import { FiPhone, FiMail } from "react-icons/fi";
 
 const staffCoordinators = [
-  { name: "Mr S Senthil Kumar", role: "Faculty Coordinator · 9688213669", dept: "Department of AIDS, SKCET" },
-  { name: "Mr P Ramprakash", role: "Faculty Coordinator · 9940999341", dept: "Department of AIDS, SKCET" },
+  { name: "Mr S Senthil Kumar", role: "Faculty Coordinator", phone: "9688213669", dept: "Department of AI&DS, SKCET" },
+  { name: "Mr P Ramprakash", role: "Faculty Coordinator", phone: "9940999341", dept: "Department of AI&DS, SKCET" },
 ];
 
 const studentCoordinators = [
@@ -12,7 +13,7 @@ const studentCoordinators = [
     role: "Student Coordinator", 
     phone: "9363922470", 
     email: "727724euai045@skcet.ac.in", 
-    dept: "Department of AIDS, SKCET",
+    dept: "Department of AI&DS, SKCET",
     image: "/assets/gokul.jpg",
     imagePosition: "center 55%",
     imageScale: 1.4
@@ -22,7 +23,7 @@ const studentCoordinators = [
     role: "Student Coordinator", 
     phone: "9342683300", 
     email: "727724euai055@skcet.ac.in", 
-    dept: "Department of AIDS, SKCET",
+    dept: "Department of AI&DS, SKCET",
     image: "/assets/harish.jpg",
     imagePosition: "center 8%"
   },
@@ -55,7 +56,7 @@ function Coordinators() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Meet the <span style={{ background: "var(--gradient-2)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Team</span>
+            <ShinyText text="Meet the Team" speed={3} />
           </motion.h2>
           <p>The people making HackZen'26 happen</p>
         </div>
@@ -103,6 +104,15 @@ function Coordinators() {
                 <h3>{c.name}</h3>
                 <div className="role">{c.role}</div>
                 <div className="dept">{c.dept}</div>
+                <div className="coordinator-contacts">
+                  {c.phone && (
+                    <div className="coordinator-contact">
+                      <a href={`tel:${c.phone}`} className="contact-link phone">
+                        <FiPhone size={14} /> {c.phone}
+                      </a>
+                    </div>
+                  )}
+                </div>
               </motion.div>
             ))}
           </motion.div>

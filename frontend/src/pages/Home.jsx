@@ -1,5 +1,4 @@
 import Hero from "../components/Hero";
-import TopBanners from "../components/TopBanners";
 import About from "../components/About";
 import HodNote from "../components/HodNote";
 import Problems from "../components/Problems";
@@ -11,7 +10,6 @@ import Coordinators from "../components/Coordinators";
 function Home() {
   return (
     <div className="home-sections">
-      <TopBanners />
       <section className="snap-section"><Hero /></section>
       <section className="snap-section"><About /></section>
       <section className="snap-section"><HodNote /></section>

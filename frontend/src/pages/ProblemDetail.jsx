@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import themes from "../data/themes";
 
 function ProblemDetail() {
@@ -39,7 +40,8 @@ function ProblemDetail() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
         >
-          ← Back to Themes
+          <ArrowLeft size={16} style={{ marginRight: 6, verticalAlign: "middle" }} />
+          Back to Themes
         </motion.button>
 
         <motion.div
@@ -54,7 +56,7 @@ function ProblemDetail() {
                 Problem {problem.id}
               </span>
               <span className="problem-detail-theme-badge">
-                {theme.icon} {theme.title}
+                <theme.icon size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /> {theme.title}
               </span>
             </div>
           </div>

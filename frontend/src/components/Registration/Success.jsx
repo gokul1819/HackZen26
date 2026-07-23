@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Check, FileText } from "lucide-react";
 import { API_BASE } from "../../services/api";
 
 function Success({ registrationId }) {
@@ -66,7 +67,7 @@ function Success({ registrationId }) {
 
   return (
     <div className="success-page">
-      <div className="success-icon">✓</div>
+      <div className="success-icon"><Check size={32} strokeWidth={2.5} /></div>
       <h2>Registration Successful!</h2>
       <p>Your team has been registered for HackZen'26.</p>
       <div className="reg-id">{registrationId}</div>
@@ -93,7 +94,7 @@ function Success({ registrationId }) {
               onChange={handleFileChange}
               style={{ display: "none" }}
             />
-            <div className="drop-icon">📄</div>
+            <div className="drop-icon"><FileText size={32} /></div>
             <p className="drop-text">
               {file ? file.name : "Drop Here"}
             </p>
@@ -118,7 +119,7 @@ function Success({ registrationId }) {
         </div>
       ) : (
         <div className="upload-success">
-          <div className="upload-success-icon">✓</div>
+          <div className="upload-success-icon"><Check size={28} strokeWidth={2.5} /></div>
           <p>File uploaded successfully!</p>
         </div>
       )}

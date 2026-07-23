@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ShinyText from "./ShinyText";
 
 const containerVariants = {
   hidden: {},
@@ -27,18 +28,9 @@ function HodNote() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            A Note from{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              the HODs
-            </span>
+            <ShinyText text="A Note from the HODs" speed={3} />
           </motion.h2>
-          <p>Department of AIDS , SKCET</p>
+          <p>Department of AI&DS , SKCET</p>
         </div>
 
         <motion.div
@@ -55,19 +47,20 @@ function HodNote() {
           >
             <div className="hod-quote-icon">"</div>
             <p className="hod-message">
-              It is with great pride and enthusiasm that I invite you to
-              HackZen'26. This hackathon is a platform for students to showcase
-              their innovation, creativity, and technical skills by building
-              solutions for real-world problems.
+              It is with immense joy that I welcome students from every
+              department of SKCET to HackZen'26. This intra-college hackathon
+              is a celebration of the diverse talent our institution holds,
+              pushing your creativity and problem-solving to their fullest.
             </p>
             <p className="hod-message">
-              I encourage every participant to push boundaries, collaborate
-              fearlessly, and turn bold ideas into impactful solutions.
+              When students from different disciplines come together to build,
+              the results are truly extraordinary. Give it your best, support
+              each other, and make this day one to remember.
             </p>
             <div className="hod-signature">
               <div className="hod-avatar">HOD</div>
               <div>
-                <p className="hod-name">Dr.Venkatalakshmi</p>
+                <p className="hod-name">Dr.S.Venkata Lakshmi</p>
                 <p className="hod-title">Head of Department</p>
                 <p className="hod-dept">
                   Department of Artificial Intelligence & Data Science
@@ -83,18 +76,20 @@ function HodNote() {
           >
             <div className="hod-quote-icon">"</div>
             <p className="hod-message">
-              I am delighted that our department is organizing HackZen'26.
-              Events like these help students go beyond classroom learning and
-              apply their knowledge to tackle real challenges.
+              I am thrilled to see HackZen'26 bring together bright minds from
+              across all departments under one roof. This is a true test of
+              your skills, creativity, and teamwork as students of SKCET, and
+              I could not be more proud of each one of you.
             </p>
             <p className="hod-message">
-              I wish all participants the very best and look forward to
-              witnessing groundbreaking innovations that will shape our future.
+              I wish every team the very best. Collaborate fearlessly, think
+              boldly, and let today's effort inspire everything you build
+              tomorrow.
             </p>
             <div className="hod-signature">
               <div className="hod-avatar">HOD</div>
               <div>
-                <p className="hod-name">Dr. Sujatha</p>
+                <p className="hod-name">Dr.T.Sujatha</p>
                 <p className="hod-title">Head of Department</p>
                 <p className="hod-dept">
                   Department of Artificial Intelligence & Data Science

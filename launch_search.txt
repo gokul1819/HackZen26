@@ -1,0 +1,67 @@
+193: /* Launch sequence: SKCET is the first, fully legible brand moment. */
+194: .launch-screen { position: fixed; z-index: 1000; inset: 0; min-height: 100svh; overflow: hidden; dis
+195: .launch-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(217,255,63,.08) 
+196: .launch-screen::before { content: ""; position: absolute; width: min(72vw, 900px); aspect-ratio: 1; 
+197: .launch-topline, .launch-bottomline { width: 90%; max-width: 1320px; position: absolute; display: fl
+198: .launch-topline { top: 30px; }.launch-bottomline { bottom: 30px; }.launch-bottomline span:last-child
+199: .launch-mark { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: c
+200: .launch-logo-frame { width: 140px; height: 140px; display: grid; place-items: center; padding: 15px;
+201: .launch-logo-frame img { width: 100%; height: 100%; object-fit: contain; transform: none; mix-blend-
+202: .launch-eyebrow { margin: 35px 0 12px; color: #D9FF3F; font: 700 .7rem "JetBrains Mono", monospace; 
+203: .launch-mark h1 { margin: 0; font-size: clamp(3.1rem, 7.3vw, 6.5rem); font-weight: 900; line-height:
+204: .launch-mark h1 em { color: #D9FF3F; font-style: normal; }
+205: .launch-copy { max-width: 480px; margin: 26px 0 30px; color: #BBB4C8; font-size: 1rem; }
+206: .launch-enter { display: inline-flex; align-items: center; gap: 26px; padding: 16px 18px 16px 24px; 
+207: .launch-enter i { font-size: 1.25rem; font-style: normal; }.launch-enter:hover { transform: translat
+218: .launch-topline, .launch-bottomline { width: calc(100% - 36px); font-size: .55rem; }.launch-logo-fra
+221: /* Space-flight motion gives the launch sequence its own world. */
+222: .launch-screen { background: radial-gradient(ellipse at 50% 110%, #262039 0%, #15131F 54%, #090810 1
+223: .launch-grid { opacity: .45; }
+224: .launch-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-
+228: .launch-mark { animation: launchFloat 5s ease-in-out infinite; }.launch-logo-frame { position: relat
+229: @keyframes launchFloat { 50% { transform: translateY(-8px); } } @keyframes orbitSpin { to { transfor
+237: /* A text-led launch signal: clear, calm, and free of competing logos. */
+238: .launch-mark { width: min(100%, 820px); }.launch-core { width: 180px; height: 180px; display: grid; 
+248: @media (max-width: 768px) { .launch-core { width: 135px; height: 135px; }.launch-core span { font-si
+252: No launch screen, no logos, no space / neon / floating background layer.
+256: .launch-screen, .bg-page-gradient, .bg-grid, .bg-orb, .animated-bg-canvas, .particles-canvas { displ
+4263: /* Final launch sequence — deliberately isolated from the main website. */
+4264: .launch-screen {
+4276: .launch-stars { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradien
+4277: .launch-mark { position: relative; z-index: 1; width: min(940px, 100%); display: flex; flex-directio
+4278: .launch-eyebrow { margin: 0 0 27px; color: #D9FF3F; font: 700 .7rem "JetBrains Mono", monospace; let
+4279: .launch-partners { display: flex; align-items: stretch; gap: 14px; margin-bottom: 45px; }
+4280: .launch-partners > div { width: 180px; height: 126px; display: flex; flex-direction: column; align-i
+4281: .launch-partners img { width: 82px; height: 68px; object-fit: contain; transform: none !important; m
+4282: .launch-partners span { color: #16131F; font: 800 .58rem "JetBrains Mono", monospace; letter-spacing
+4283: .launch-mark h1 { margin: 0; color: #F7F3ED; font-size: clamp(4.6rem, 11vw, 9.2rem); font-weight: 90
+4284: .launch-copy { margin: 27px 0; color: #C8C1D3; font-size: 1rem; }.launch-enter { border: 0; padding:
+4285: @media (max-width: 650px) { .launch-partners { gap: 7px; width: 100%; }.launch-partners > div { widt
+4287: /* SPACE MODE — shared visual language after launch. */
+4296: /* Launch zoom + partner credit treatment. */
+4297: .launch-screen { animation: launchZoom .8s cubic-bezier(.16,1,.3,1) both; }.launch-mark { animation:
+4298: @keyframes launchZoom { from { opacity: 0; transform: scale(1.15); filter: blur(10px); } to { opacit
+4347: /* Launch sequence: each identity gets an intentional, full-screen moment. */
+4348: .launch-screen { display: grid !important; place-items: center; }
+4349: .launch-sequence { position: relative; z-index: 2; width: min(620px, 100%); padding: 34px 24px; text
+4350: .launch-step { display: flex; flex-direction: column; align-items: center; }
+4351: .launch-progress { position: fixed; z-index: 3; top: 30px; left: 50%; display: flex; gap: 8px; trans
+4352: .launch-progress span { width: 29px; height: 3px; background: rgba(245,246,255,.25); transition: bac
+4353: .launch-step-kicker { margin: 0 0 27px; color: #8DF6FF; font: 700 .72rem "JetBrains Mono", monospace
+4354: .launch-logo-button { position: relative; display: grid; width: clamp(170px, 25vw, 250px); aspect-ra
+4355: .launch-logo-button:hover, .launch-logo-button:focus-visible { transform: scale(1.07); box-shadow: 0
+4356: .launch-logo-halo { position: absolute; inset: -19px; border: 1px dashed rgba(202,140,255,.65); bord
+4357: .launch-step h1 { margin: 36px 0 5px; color: #F5F6FF; font-size: clamp(2.6rem, 7vw, 4.9rem); font-we
+4358: .launch-step-action { display: inline-flex; align-items: center; gap: 13px; }.launch-step-action svg
+4359: @media (max-width: 600px) { .launch-sequence { padding: 28px 17px; }.launch-progress { top: 21px; }.
+4371: .logo-only-launch { isolation: isolate; }.logo-only-stage { position: relative; z-index: 2; display:
+4376: /* Lightweight compositing keeps the automatic launch smooth on lower-powered screens. */
+4377: .logo-only-launch .launch-stars { opacity: .2; animation: none; }.logo-only-stage { will-change: tra
+4382: /* Clean launch: nothing but the partner marks, centred in a quiet black canvas. */
+4383: .clean-launch { display: grid !important; place-items: center; padding: 24px; background: #05060d !i
+4384: @media (max-width: 650px) { .clean-launch-logo { width: min(78vw, 340px); } }
+4385: @media (prefers-reduced-motion: reduce) { .clean-launch-logo { transition: none; } }
+4388: .clean-launch.cinematic-launch { overflow: hidden; background: radial-gradient(circle at 50% 50%, #1
+4389: .clean-launch.cinematic-launch .cinematic-logo { position: relative; z-index: 2; width: min(37vmin, 
+4391: @media (max-width: 650px) { .clean-launch.cinematic-launch .cinematic-logo { width: min(57vmin, 290p
+4392: @media (prefers-reduced-motion: reduce) { .cinematic-launch::before,.cinematic-launch::after,.cinema

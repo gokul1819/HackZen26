@@ -2,6 +2,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX } from "react-icons/fi";
+import { Check } from "lucide-react";
 import Step1 from "./Registration/Step1";
 import Step2 from "./Registration/Step2";
 import Step3 from "./Registration/Step3";
@@ -162,7 +163,7 @@ function RegisterModal({ isOpen, onClose }) {
                           step > i + 1 ? "completed" : step === i + 1 ? "active" : ""
                         }`}
                       >
-                        {step > i + 1 ? "✓" : i + 1}
+                        {step > i + 1 ? <Check size={14} strokeWidth={3} /> : i + 1}
                       </div>
                       <span className="step-label">{label}</span>
                       {i < 2 && (

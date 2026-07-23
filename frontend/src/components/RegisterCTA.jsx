@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 function RegisterCTA() {
   return (
@@ -18,7 +19,7 @@ function RegisterCTA() {
           </p>
           <div className="cta-buttons">
             <Link to="/register" className="btn btn-primary btn-large">
-              Register Now →
+              Register Now <ArrowRight size={16} style={{ verticalAlign: "-2px", marginLeft: 4 }} />
             </Link>
             <a href="#timeline" className="btn btn-secondary btn-large">
               View Timeline

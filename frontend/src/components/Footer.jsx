@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Heart } from "lucide-react";
 
 function Footer() {
   return (
@@ -11,7 +12,7 @@ function Footer() {
             </h3>
             <p>
               Official hackathon organized by the Department of Artificial
-              Intelligence and Data Science (AIDS), Sri Krishna College of
+              Intelligence and Data Science (AI&DS), Sri Krishna College of
               Engineering and Technology.
             </p>
           </div>
@@ -29,7 +30,7 @@ function Footer() {
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} HackZen'26 — Built with{" "}
-            <span className="heart">♥</span> by ZenXora
+            <span className="heart"><Heart size={14} fill="currentColor" /></span> by ZenXora
           </p>
         </div>
       </div>

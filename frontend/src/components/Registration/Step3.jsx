@@ -1,4 +1,5 @@
 import toast from "react-hot-toast";
+import { Check } from "lucide-react";
 
 function Step3({ formData, setFormData }) {
   const infoCorrect = formData.infoCorrect || false;
@@ -20,7 +21,7 @@ function Step3({ formData, setFormData }) {
       <div className="verification-section">
         <label className="checkbox-label" onClick={() => toggle("infoCorrect")}>
           <span className={`custom-checkbox ${infoCorrect ? "checked" : ""}`}>
-            {infoCorrect && "✓"}
+            {infoCorrect && <Check size={14} strokeWidth={3} />}
           </span>
           <span>I confirm that the information provided is correct</span>
         </label>
@@ -30,7 +31,7 @@ function Step3({ formData, setFormData }) {
           onClick={() => toggle("agreeRules")}
         >
           <span className={`custom-checkbox ${agreeRules ? "checked" : ""} ${!pdfVisited ? "disabled" : ""}`}>
-            {agreeRules && "✓"}
+            {agreeRules && <Check size={14} strokeWidth={3} />}
           </span>
           <span>
             I have read and agree to the{" "}

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import ShinyText from "./ShinyText";
 
 function About() {
   return (
@@ -10,16 +11,7 @@ function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            About{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              HackZen'26
-            </span>
+            <ShinyText text="About HackZen'26" speed={3} />
           </motion.h2>
           <p>The premier hackathon for aspiring innovators</p>
         </div>
@@ -34,11 +26,11 @@ function About() {
           <h3>What is HackZen'26?</h3>
           <p>
             HackZen'26 is a Intra-College Level Hackathon organized by the Department
-            of Artificial Intelligence and Data Science (AIDS) at Sri Krishna
+            of Artificial Intelligence and Data Science (AI&DS) at Sri Krishna
             College of Engineering and Technology (SKCET).
           </p>
           <p>
-            It's a platform for students from across the college to showcase their
+            It provides an exclusive platform for our students to showcase their
             innovation, creativity, and technical skills by building solutions
             for real-world problems.
           </p>
@@ -56,16 +48,7 @@ function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Chief{" "}
-            <span
-              style={{
-                background: "var(--gradient-2)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Guest
-            </span>
+            <ShinyText text="Chief Guest" speed={3} />
           </motion.h2>
           <p>Inaugurating HackZen'26</p>
         </div>
@@ -105,7 +88,7 @@ function About() {
               A seasoned technology leader with over a decade of experience in
               building scalable products and leading high-performance engineering
               teams. As the Lead & Technical CTO at Scyverge, he drives
-              innovation across AI, cloud infrastructure, and full-stack
+              innovation across AI, cloud infrastructure and full-stack
               development. Passionate about mentoring the next generation of
               engineers and empowering students to turn bold ideas into reality.
             </p>

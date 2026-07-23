@@ -1,110 +1,107 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Compass, Layers3, Target } from "lucide-react";
 import themes from "../data/themes";
 
 function ThemeDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const ti = Number(id);
-  const theme = themes[ti];
+  const themeIndex = Number(id);
+  const theme = themes[themeIndex];
 
   function goToThemes() {
     navigate("/");
-    setTimeout(() => {
-      document.getElementById("problems")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    setTimeout(() => document.getElementById("problems")?.scrollIntoView({ behavior: "smooth" }), 100);
   }
 
   if (!theme) {
     return (
-      <section className="section">
-        <div className="container" style={{ textAlign: "center", padding: "120px 20px" }}>
-          <h2>Theme Not Found</h2>
-          <button className="btn btn-primary" onClick={() => navigate("/")} style={{ marginTop: "20px" }}>
-            Go Back
-          </button>
+      <section className="section theme-detail-page">
+        <div className="theme-detail-shell theme-not-found">
+          <h1>Theme not found</h1>
+          <button className="btn btn-primary" onClick={goToThemes}>Return to themes</button>
         </div>
       </section>
     );
   }
 
+  const ThemeIcon = theme.icon;
+
   return (
-    <section className="section">
-      <div className="container" style={{ maxWidth: "800px", margin: "0 auto", padding: "100px 20px 60px" }}>
+    <main className="theme-detail-page">
+      <div className="theme-detail-shell">
         <motion.button
-          className="problem-back-btn"
+          className="theme-detail-back"
           onClick={goToThemes}
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -14 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.35 }}
         >
-          ← Back to Themes
+          <ArrowLeft size={16} /> All themes
         </motion.button>
 
-        {/* Theme Header Card */}
-        <motion.div
-          className="problem-detail-card"
-          initial={{ opacity: 0, y: 30 }}
+        <motion.header
+          className="theme-hero-card"
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          style={{ marginBottom: "32px" }}
+          transition={{ duration: 0.45 }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "16px" }}>
-            <span style={{ fontSize: "2.5rem" }}>{theme.icon}</span>
-            <h1 className="problem-detail-title" style={{ margin: 0, fontSize: "1.8rem" }}>{theme.title}</h1>
+          <div className="theme-hero-glow" aria-hidden="true" />
+          <div className="theme-hero-main">
+            <div className="theme-icon-orbit"><ThemeIcon size={34} strokeWidth={1.8} /></div>
+            <div>
+              <p className="theme-eyebrow"><Compass size={14} /> Challenge theme {String(themeIndex + 1).padStart(2, "0")}</p>
+              <h1>{theme.title}</h1>
+            </div>
           </div>
-          <div className="problem-detail-divider" />
-          <p className="problem-detail-desc" style={{ marginBottom: 0 }}>
-            {theme.description}
-          </p>
-        </motion.div>
+          <p className="theme-hero-description">{theme.description}</p>
+          <div className="theme-hero-meta">
+            <span><Layers3 size={15} /> {theme.problems.length} problem statements</span>
+            <span><CheckCircle2 size={15} /> Open for submissions</span>
+          </div>
+        </motion.header>
 
-        <h2 style={{ fontSize: "1.4rem", fontWeight: "700", marginBottom: "20px", color: "#1F2937" }}>
-          Available Problem Statements ({theme.problems.length})
-        </h2>
+        <section className="theme-problems-section" aria-labelledby="problem-statements">
+          <div className="theme-problems-heading">
+            <div>
+              <p className="theme-eyebrow">Choose a direction</p>
+              <h2 id="problem-statements">Problem statements</h2>
+            </div>
+            <p>Pick one challenge to shape your solution around.</p>
+          </div>
 
-        {/* Problem Statements List */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "28px" }}>
-          {theme.problems.map((prob, pi) => (
-            <motion.div
-              key={pi}
-              className="problem-detail-card"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 * (pi + 1) }}
-            >
-              <div className="problem-detail-header" style={{ marginBottom: "20px" }}>
-                <span className="problem-detail-badge">
-                  Problem {prob.id}
-                </span>
-                <span className="problem-detail-theme-badge">
-                  {theme.icon} {theme.title}
-                </span>
-              </div>
+          <div className="theme-problem-grid">
+            {theme.problems.map((problem, problemIndex) => (
+              <motion.article
+                className="theme-problem-card"
+                key={problemIndex}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.1 + problemIndex * 0.1 }}
+              >
+                <div className="theme-problem-topline">
+                  <span className="theme-problem-number">{String(problemIndex + 1).padStart(2, "0")}</span>
+                  <span className="theme-problem-label">Problem statement</span>
+                </div>
 
-              <div className="problem-detail-section">
-                <h3>Problem Statement</h3>
-                <p>{prob.statement}</p>
-              </div>
+                <p className="theme-problem-statement">{problem.statement}</p>
 
-              <div className="problem-detail-section" style={{ marginBottom: "28px" }}>
-                <h3>Objective</h3>
-                <p>{prob.objective}</p>
-              </div>
+                <div className="theme-objective">
+                  <div className="theme-objective-label"><Target size={15} /> The objective</div>
+                  <p>{problem.objective}</p>
+                </div>
 
-              <div className="problem-detail-actions">
-                <button
-                  className="btn btn-primary"
-                  onClick={() => navigate("/register")}
-                >
-                  Register Now
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                <div className="theme-problem-footer">
+                  <button className="theme-register-btn" onClick={() => navigate("/register")}>
+                    Register for this challenge <ArrowUpRight size={17} />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
   );
 }
 

@@ -1,0 +1,335 @@
+diff --git a/frontend/package.json b/frontend/package.json
+index edfc398..b0dbd3f 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -10,6 +10,7 @@
+   },
+   "dependencies": {
+     "framer-motion": "^11.18.0",
++    "lucide-react": "^1.25.0",
+     "react": "^19.0.0",
+     "react-dom": "^19.0.0",
+     "react-hot-toast": "^2.4.1",
+diff --git a/frontend/src/App.jsx b/frontend/src/App.jsx
+index 1d2a1bd..f393ac1 100644
+--- a/frontend/src/App.jsx
++++ b/frontend/src/App.jsx
+@@ -1,5 +1,6 @@
+ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+-import { useEffect } from "react";
++import { useEffect, useState } from "react";
++import { AnimatePresence, motion } from "framer-motion";
+ import { Toaster } from "react-hot-toast";
+ import Home from "./pages/Home";
+ import Register from "./pages/Register";
+@@ -7,6 +8,7 @@ import ProblemDetail from "./pages/ProblemDetail";
+ import ThemeDetail from "./pages/ThemeDetail";
+ import Footer from "./components/Footer";
+ import Navbar from "./components/Navbar";
++import LaunchScreen from "./components/LaunchScreen";
+ import AnimatedBackground from "./components/AnimatedBackground";
+ 
+ function ScrollToTop() {
+@@ -18,30 +20,38 @@ function ScrollToTop() {
+ }
+ 
+ function App() {
++  const [entered, setEntered] = useState(false);
++
+   return (
+     <Router>
+       <ScrollToTop />
+       <div className="app">
+-        {/* Animated background */}
+-        <AnimatedBackground />
+-
+-        {/* Page gradient */}
+-        <div className="bg-page-gradient" />
+-
+-        {/* Static background layers */}
+-        <div className="bg-grid" />
+-        <div className="bg-orb bg-orb-1" />
+-        <div className="bg-orb bg-orb-2" />
+-        <div className="bg-orb bg-orb-3" />
++        <AnimatePresence>
++          {!entered && <LaunchScreen onEnter={() => setEntered(true)} />}
++        </AnimatePresence>
++        
++        <motion.div
++          initial={{ opacity: 0 }}
++          animate={{ opacity: entered ? 1 : 0 }}
++          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
++          style={{ pointerEvents: entered ? "auto" : "none" }}
++        >
++          <AnimatedBackground />
++          <div className="bg-page-gradient" />
++          <div className="bg-grid" />
++          <div className="bg-orb bg-orb-1" />
++          <div className="bg-orb bg-orb-2" />
++          <div className="bg-orb bg-orb-3" />
++          <Navbar />
++          <Routes>
++            <Route path="/" element={<Home />} />
++            <Route path="/register" element={<Register />} />
++            <Route path="/problem/:id" element={<ProblemDetail />} />
++            <Route path="/theme/:id" element={<ThemeDetail />} />
++          </Routes>
++          <Footer />
++        </motion.div>
+ 
+-        <Navbar />
+-        <Routes>
+-          <Route path="/" element={<Home />} />
+-          <Route path="/register" element={<Register />} />
+-          <Route path="/problem/:id" element={<ProblemDetail />} />
+-          <Route path="/theme/:id" element={<ThemeDetail />} />
+-        </Routes>
+-        <Footer />
+         <Toaster
+           position="top-right"
+           toastOptions={{
+diff --git a/frontend/src/components/About.jsx b/frontend/src/components/About.jsx
+index c5b1250..5258fe3 100644
+--- a/frontend/src/components/About.jsx
++++ b/frontend/src/components/About.jsx
+@@ -34,7 +34,7 @@ function About() {
+           <h3>What is HackZen'26?</h3>
+           <p>
+             HackZen'26 is a Intra-College Level Hackathon organized by the Department
+-            of Artificial Intelligence and Data Science (AIDS) at Sri Krishna
++            of Artificial Intelligence and Data Science (AI&DS) at Sri Krishna
+             College of Engineering and Technology (SKCET).
+           </p>
+           <p>
+diff --git a/frontend/src/pages/Home.jsx b/frontend/src/pages/Home.jsx
+index 533ee93..9b19825 100644
+--- a/frontend/src/pages/Home.jsx
++++ b/frontend/src/pages/Home.jsx
+@@ -1,5 +1,4 @@
+ import Hero from "../components/Hero";
+-import TopBanners from "../components/TopBanners";
+ import About from "../components/About";
+ import HodNote from "../components/HodNote";
+ import Problems from "../components/Problems";
+@@ -11,7 +10,6 @@ import Coordinators from "../components/Coordinators";
+ function Home() {
+   return (
+     <div className="home-sections">
+-      <TopBanners />
+       <section className="snap-section"><Hero /></section>
+       <section className="snap-section"><About /></section>
+       <section className="snap-section"><HodNote /></section>
+diff --git a/frontend/src/pages/ProblemDetail.jsx b/frontend/src/pages/ProblemDetail.jsx
+index c684201..21f0c88 100644
+--- a/frontend/src/pages/ProblemDetail.jsx
++++ b/frontend/src/pages/ProblemDetail.jsx
+@@ -1,5 +1,6 @@
+ import { useParams, useNavigate } from "react-router-dom";
+ import { motion } from "framer-motion";
++import { ArrowLeft } from "lucide-react";
+ import themes from "../data/themes";
+ 
+ function ProblemDetail() {
+@@ -39,7 +40,8 @@ function ProblemDetail() {
+           animate={{ opacity: 1, x: 0 }}
+           transition={{ duration: 0.4 }}
+         >
+-          ← Back to Themes
++          <ArrowLeft size={16} style={{ marginRight: 6, verticalAlign: "middle" }} />
++          Back to Themes
+         </motion.button>
+ 
+         <motion.div
+@@ -54,7 +56,7 @@ function ProblemDetail() {
+                 Problem {problem.id}
+               </span>
+               <span className="problem-detail-theme-badge">
+-                {theme.icon} {theme.title}
++                <theme.icon size={14} style={{ verticalAlign: "-2px", marginRight: 4 }} /> {theme.title}
+               </span>
+             </div>
+           </div>
+diff --git a/frontend/src/pages/ThemeDetail.jsx b/frontend/src/pages/ThemeDetail.jsx
+index 93238b1..c75a9e8 100644
+--- a/frontend/src/pages/ThemeDetail.jsx
++++ b/frontend/src/pages/ThemeDetail.jsx
+@@ -1,110 +1,107 @@
+ import { useParams, useNavigate } from "react-router-dom";
+ import { motion } from "framer-motion";
++import { ArrowLeft, ArrowUpRight, CheckCircle2, Compass, Layers3, Target } from "lucide-react";
+ import themes from "../data/themes";
+ 
+ function ThemeDetail() {
+   const { id } = useParams();
+   const navigate = useNavigate();
+-  const ti = Number(id);
+-  const theme = themes[ti];
++  const themeIndex = Number(id);
++  const theme = themes[themeIndex];
+ 
+   function goToThemes() {
+     navigate("/");
+-    setTimeout(() => {
+-      document.getElementById("problems")?.scrollIntoView({ behavior: "smooth" });
+-    }, 100);
++    setTimeout(() => document.getElementById("problems")?.scrollIntoView({ behavior: "smooth" }), 100);
+   }
+ 
+   if (!theme) {
+     return (
+-      <section className="section">
+-        <div className="container" style={{ textAlign: "center", padding: "120px 20px" }}>
+-          <h2>Theme Not Found</h2>
+-          <button className="btn btn-primary" onClick={() => navigate("/")} style={{ marginTop: "20px" }}>
+-            Go Back
+-          </button>
++      <section className="section theme-detail-page">
++        <div className="theme-detail-shell theme-not-found">
++          <h1>Theme not found</h1>
++          <button className="btn btn-primary" onClick={goToThemes}>Return to themes</button>
+         </div>
+       </section>
+     );
+   }
+ 
++  const ThemeIcon = theme.icon;
++
+   return (
+-    <section className="section">
+-      <div className="container" style={{ maxWidth: "800px", margin: "0 auto", padding: "100px 20px 60px" }}>
++    <main className="theme-detail-page">
++      <div className="theme-detail-shell">
+         <motion.button
+-          className="problem-back-btn"
++          className="theme-detail-back"
+           onClick={goToThemes}
+-          initial={{ opacity: 0, x: -20 }}
++          initial={{ opacity: 0, x: -14 }}
+           animate={{ opacity: 1, x: 0 }}
+-          transition={{ duration: 0.4 }}
++          transition={{ duration: 0.35 }}
+         >
+-          ← Back to Themes
++          <ArrowLeft size={16} /> All themes
+         </motion.button>
+ 
+-        {/* Theme Header Card */}
+-        <motion.div
+-          className="problem-detail-card"
+-          initial={{ opacity: 0, y: 30 }}
++        <motion.header
++          className="theme-hero-card"
++          initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+-          transition={{ duration: 0.5 }}
+-          style={{ marginBottom: "32px" }}
++          transition={{ duration: 0.45 }}
+         >
+-          <div style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "16px" }}>
+-            <span style={{ fontSize: "2.5rem" }}>{theme.icon}</span>
+-            <h1 className="problem-detail-title" style={{ margin: 0, fontSize: "1.8rem" }}>{theme.title}</h1>
++          <div className="theme-hero-glow" aria-hidden="true" />
++          <div className="theme-hero-main">
++            <div className="theme-icon-orbit"><ThemeIcon size={34} strokeWidth={1.8} /></div>
++            <div>
++              <p className="theme-eyebrow"><Compass size={14} /> Challenge theme {String(themeIndex + 1).padStart(2, "0")}</p>
++              <h1>{theme.title}</h1>
++            </div>
++          </div>
++          <p className="theme-hero-description">{theme.description}</p>
++          <div className="theme-hero-meta">
++            <span><Layers3 size={15} /> {theme.problems.length} problem statements</span>
++            <span><CheckCircle2 size={15} /> Open for submissions</span>
+           </div>
+-          <div className="problem-detail-divider" />
+-          <p className="problem-detail-desc" style={{ marginBottom: 0 }}>
+-            {theme.description}
+-          </p>
+-        </motion.div>
++        </motion.header>
+ 
+-        <h2 style={{ fontSize: "1.4rem", fontWeight: "700", marginBottom: "20px", color: "#1F2937" }}>
+-          Available Problem Statements ({theme.problems.length})
+-        </h2>
++        <section className="theme-problems-section" aria-labelledby="problem-statements">
++          <div className="theme-problems-heading">
++            <div>
++              <p className="theme-eyebrow">Choose a direction</p>
++              <h2 id="problem-statements">Problem statements</h2>
++            </div>
++            <p>Pick one challenge to shape your solution around.</p>
++          </div>
+ 
+-        {/* Problem Statements List */}
+-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "28px" }}>
+-          {theme.problems.map((prob, pi) => (
+-            <motion.div
+-              key={pi}
+-              className="problem-detail-card"
+-              initial={{ opacity: 0, y: 30 }}
+-              animate={{ opacity: 1, y: 0 }}
+-              transition={{ duration: 0.5, delay: 0.1 * (pi + 1) }}
+-            >
+-              <div className="problem-detail-header" style={{ marginBottom: "20px" }}>
+-                <span className="problem-detail-badge">
+-                  Problem {prob.id}
+-                </span>
+-                <span className="problem-detail-theme-badge">
+-                  {theme.icon} {theme.title}
+-                </span>
+-              </div>
++          <div className="theme-problem-grid">
++            {theme.problems.map((problem, problemIndex) => (
++              <motion.article
++                className="theme-problem-card"
++                key={problemIndex}
++                initial={{ opacity: 0, y: 22 }}
++                animate={{ opacity: 1, y: 0 }}
++                transition={{ duration: 0.42, delay: 0.1 + problemIndex * 0.1 }}
++              >
++                <div className="theme-problem-topline">
++                  <span className="theme-problem-number">{String(problemIndex + 1).padStart(2, "0")}</span>
++                  <span className="theme-problem-label">Problem statement</span>
++                </div>
+ 
+-              <div className="problem-detail-section">
+-                <h3>Problem Statement</h3>
+-                <p>{prob.statement}</p>
+-              </div>
++                <p className="theme-problem-statement">{problem.statement}</p>
+ 
+-              <div className="problem-detail-section" style={{ marginBottom: "28px" }}>
+-                <h3>Objective</h3>
+-                <p>{prob.objective}</p>
+-              </div>
++                <div className="theme-objective">
++                  <div className="theme-objective-label"><Target size={15} /> The objective</div>
++                  <p>{problem.objective}</p>
++                </div>
+ 
+-              <div className="problem-detail-actions">
+-                <button
+-                  className="btn btn-primary"
+-                  onClick={() => navigate("/register")}
+-                >
+-                  Register Now
+-                </button>
+-              </div>
+-            </motion.div>
+-          ))}
+-        </div>
++                <div className="theme-problem-footer">
++                  <button className="theme-register-btn" onClick={() => navigate("/register")}>
++                    Register for this challenge <ArrowUpRight size={17} />
++                  </button>
++                </div>
++              </motion.article>
++            ))}
++          </div>
++        </section>
+       </div>
+-    </section>
++    </main>
+   );
+ }
+ 

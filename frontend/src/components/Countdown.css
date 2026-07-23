@@ -1,0 +1,121 @@
+/* ===== ORBIT RINGS COUNTDOWN ===== */
+
+.countdown-orbit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.countdown-orbit-svg {
+  overflow: hidden;
+  filter: drop-shadow(0 0 40px rgba(141, 246, 255, 0.06));
+  max-width: 100%;
+}
+
+/* ── Legend row ── */
+.countdown-orbit-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.orbit-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orbit-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.orbit-legend-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.orbit-legend-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ── Live state ── */
+.countdown-orbit-live {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: rgba(141, 246, 255, 0.1);
+  border: 1px solid rgba(141, 246, 255, 0.3);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #8DF6FF;
+  letter-spacing: 0.1em;
+  animation: live-glow 2s ease-in-out infinite;
+}
+
+.countdown-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF6B5E;
+  animation: live-blink 1s ease-in-out infinite;
+}
+
+.countdown-live-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+@keyframes live-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(141, 246, 255, 0.1); }
+  50%       { box-shadow: 0 0 40px rgba(141, 246, 255, 0.25); }
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .countdown-orbit-svg {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-orbit-svg {
+    width: 200px;
+    height: 200px;
+  }
+  .countdown-orbit-legend {
+    gap: 12px;
+  }
+  .orbit-legend-value {
+    font-size: 0.8rem;
+  }
+}

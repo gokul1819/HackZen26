@@ -2,7 +2,7 @@ function TopBanners() {
   const sponsors = [
     { id: 1, src: "/assets/skcet.png", alt: "SKCET" },
     { id: 2, src: "/assets/dsc.png", alt: "Data Science Club" },
-    { id: 3, src: "/assets/zx.png", alt: "ZX" },
+    { id: 3, src: "/assets/zx.png", alt: "ZenX" },
   ];
 
   return (
@@ -16,6 +16,7 @@ function TopBanners() {
               alt={s.alt} 
               className={`sponsor-logo ${s.alt === "Data Science Club" ? "sponsor-logo-circle" : ""} ${s.alt === "SKCET" ? "sponsor-logo-skcet" : ""}`} 
             />
+            <span>{s.alt}</span>
           </div>
         ))}
       </div>
